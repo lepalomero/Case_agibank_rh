@@ -161,7 +161,6 @@ Durante a implementação, as principais dificuldades foram:
 As decisões de tratamento, as regras de status e a escolha das ferramentas foram tomadas por mim; a IA foi usada como apoio para estruturar o raciocínio, revisar trechos de código e diagnosticar erros. Todo código sugerido foi executado e conferido antes de ser incorporado.
 
 ## Acesso ao projeto
-- Repositório: `[link do GitHub]`
 - Para executar: clonar o repositório, instalar as bibliotecas da seção [Execução do projeto](#execução-do-projeto) e seguir a ordem dos notebooks.
 - Dados: a planilha de entrada contém apenas dados fictícios fornecidos pelo case.
 
