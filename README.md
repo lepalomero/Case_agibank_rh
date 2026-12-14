@@ -11,9 +11,7 @@
 * [Autores](##autores)
 
 ## Resumo
-Projeto de Validação de CEPs de novos colaboradores via API (ViaCEP) e RPA (consultecep.com.br), com comparação entre sistemas e definição do status de cada sumbmissão de dados. 
-
-64 colaboradores, 22 CEPs únicos válidos consultados, API e RPA concoraram nas 22 aplicações. 
+O projeto em questão consiste no desenvolvimento de uma solução para automatizar o processo de conferência de dados cadastrais de novos colaboradores, com foco na validação de endereços e redução do retrabalho. Para essa implementação computacional foram analisadas duas abordagens complementares: integração com a API ViaCEP e automação de processos robóticos (RPA). Foram analisados dados de 64 colaboradores, com 22 CEPs únicos válidos consultados, e os resultados são comparados e classificados de acordo com as regras de status pré-definidas. 
 
 ## Estrutura Repositório
 Case_agibank_rh/
@@ -35,6 +33,8 @@ Gerados na execução (fora do repositório): `colaboradores_padronizado.csv`, `
 | 2 | `api_e_rpa.ipynb` | Consulta cada CEP único e válido por API e por RPA | `colaboradores_padronizado.csv` | `tab_api.csv`, `tab_rpa.csv` |
 | 3 | `tabelas_api_rpa.ipynb` | Aplica funções API e RPA em lote, gera tabela sem comparação | CSVs anteriores | `tab_comparacao.xlsx` |
 | 4 | `tabela_final.ipynb` | Compara as fontes, aplica as regras de status, gera o motivo e o Excel | `tab_comparacao.xlsx` | `resultado_final.xlsx` |
+
+##Execução do projeto 
 
 ## Principais decisões tomadas
 ### 1. Pré-processamento 
