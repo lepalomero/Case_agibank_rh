@@ -103,7 +103,7 @@ Os status são aplicados nesta ordem; o primeiro que se aplica define o status d
 | Divergência de resultado | 0 |
 | Total consultado | 22 |
 
-| Método | Tempo médio por CEP | Tempo total (`5` CEPs) |
+| Método | Tempo total ( `4` CEPs) | Tempo médio por CEP |
 |---|---|---|
 | API (ViaCEP) | `2,75s` | `0,69s` |
 | RPA (ConsultaCEP) | `5,29s` | `1.76s` |
