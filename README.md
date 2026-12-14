@@ -6,6 +6,8 @@
 * [Estrutura Repositório](##estrutura-repositório)
 * [Técnicas e Tecnologias Utilizadas](##técnicas-e-tecnologias-utilizadas)
 * [Acesso ao Projeto](##acesso-ao-projeto)
+* [Principais Dificuldades](#principais-dificuldades)
+* [Limitações](##limitações)
 * [Autores](##autores)
 
 ## Resumo
@@ -15,6 +17,7 @@ Projeto de Validação de CEPs de novos colaboradores via API (ViaCEP) e RPA (co
 
 ## Estrutura Repositório
 Case_agibank_rh/
+
 ├── pre_proc.ipynb            
 ├── tabelas_api_rpa.ipynb          
 ├── tabela_final.ipynb          
@@ -28,10 +31,38 @@ Gerados na execução (fora do repositório): `colaboradores_padronizado.csv`, `
 ## Execução projeto 
 | Ordem | Notebook | O que faz | Entrada | Saída |
 |---|---|---|---|---|
-| 1 | `pre_proc.ipynb` | Lê, padroniza e deduplica | `[planilha_entrada].xlsx` | `colaboradores_padronizado.csv` |
+| 1 | `pre_proc.ipynb` | Lê, padroniza e deduplica | `colaboradores_estrada.xlsx` | `colaboradores_padronizado.csv` |
 | 2 | `api_e_rpa.ipynb` | Consulta cada CEP único e válido por API e por RPA | `colaboradores_padronizado.csv` | `tab_api.csv`, `tab_rpa.csv` |
-| 3 | `comparacao.ipynb` | Compara as fontes, aplica as regras de status, gera o motivo e o Excel | CSVs anteriores | `resultado_final.xlsx` |
+| 3 | `tabelas_api_rpa.ipynb` | Aplica funções API e RPA em lote, gera tabela sem comparação | CSVs anteriores | `tab_comparacao.xlsx` |
+| 4 | `tabela_final.ipynb` | Compara as fontes, aplica as regras de status, gera o motivo e o Excel | `tab_comparacao.xlsx` | `resultado_final.xlsx` |
 
+## Principais decisões tomadas
+### 1. Pré-processamento 
+### 2. Construção funções consulta_API e consulta_RPA 
+
+
+## Comparação entre sistemas 
+| Concordância API x RPA (CEPs únicos) | Quantidade |
+|---|---|
+| Ambas ENCONTRADO | 19 |
+| Ambas NAO_ENCONTRADO | 3 |
+| Divergência de resultado | 0 |
+| Total consultado | 22 |
+ 
+| Método | Tempo médio por CEP | Tempo total (`[N]` CEPs) |
+|---|---|---|
+| API (ViaCEP) | `[s]` | `[s]` |
+| RPA (ConsultaCEP) | `[s]` | `[s]` |
+| Manual | `[s]` | `[s]` |
+## Principais dificuldades 
+
+Durante a implementação do projeto, observou-se algumas dificuldades 
+
+
+
+
+## Limitações 
+Pelo projeto utilizar um banco de dados de 64 colaboradores, com apenas 22 CEPs únicos e ambos os sites usarem de dados do Correios , não foi observada divergência de resultado na aplicação dos dois sistemas, fazenod com que a lógica de divergência não fosse devidamente validada. 
 
 ## Técnicas e Tecnologias Utilizadas 
 
@@ -59,12 +90,7 @@ Gerados na execução (fora do repositório): `colaboradores_padronizado.csv`, `
 Os status são aplicados nesta ordem; o primeiro que se aplica define o status do registro.
 
 
-## Comparação sistemas 
-| Método | Tempo médio por CEP | Tempo total (`[N]` CEPs) |
-|---|---|---|
-| API (ViaCEP) | `[s]` | `[s]` |
-| RPA (ConsultaCEP) | `[s]` | `[s]` |
-| Manual | `[s]` | `[s]` |
+
 
 
 ## Uso de IA 
