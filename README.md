@@ -47,7 +47,7 @@ Gerados na execução (fora do repositório, por conterem dados de colaboradores
 | Ordem | Notebook | O que faz | Entrada | Saída |
 |---|---|---|---|---|
 | 1 | `pre_proc.ipynb` | Lê, padroniza e deduplica | `colaboradores_entrada.xlsx` | `colaboradores_padronizado.csv` |
-| 2 | `api_e_rpa.ipynb` | Define as funções de consulta por API e por RPA (carregado pelo notebook seguinte) | — | — |
+| 2 | `api_e_rpa.ipynb` | Define as funções de consulta por API e por RPA (carregado pelo notebook seguinte) |`colaboradores_padronizado.csv` | — |
 | 3 | `tabelas_api_rpa.ipynb` | Consulta cada CEP único e válido por API e por RPA, em lote, com retomada | `colaboradores_padronizado.csv` | `tab_api.csv`, `tab_rpa.csv` |
 | 4 | `tabela_final.ipynb` | Compara as fontes, aplica as regras de status, gera o motivo e o Excel | `tab_api.csv`, `tab_rpa.csv`, `colaboradores_padronizado.csv` | `resultado_final.xlsx` |
 
